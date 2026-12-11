@@ -1,0 +1,23 @@
+{
+  "id": "bhagat-kulkarni-larsson-murali-conjecture-4-refutation",
+  "revision": 2,
+  "problem_ids": [
+    "bhagat-kulkarni-larsson-murali-conjecture-4-refutation"
+  ],
+  "topic": "Conjecture 4 on symmetric friendly and antagonistic tie-breaking in cumulative subtraction games",
+  "title": "Four-action counterexamples to the tie-breaking conjecture of Bhagat, Kulkarni, Larsson and Murali",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We give four-action counterexamples to Conjecture 4 of Bhagat, Kulkarni, Larsson and Murali (arXiv:2510.24280v2, Section 2), complementing tatashbar’s five-action counterexample (28 November 2026), by exact backward induction for S={4,22,35,38}. At heap 161, friendly and antagonistic outcomes are (84,77) and (83,78); at heap 199, they are (115,84) and (116,83). The full four-profile calculation also shows that each player can gain from antagonistic tie-breaking while the opponent’s convention stays fixed. These witnesses answer Section 6, Problem 6 negatively in both player directions. Dilation gives gains of k for kS at heaps 161k+r and 199k+r, where k>=1 and 0<=r<k.",
+  "summary": "The same four-action set refutes both coordinate inequalities at two heaps and permits profitable unilateral antagonistic deviations for either player against either fixed opponent convention. Complete four-profile tables through199 establish the finite witnesses; a general dilation identity yields arbitrary gains as the subtraction set varies. The note credits the public five-action counterexample and the source paper’s existing unilateral examples. The new finite equalities and dilation consequences have explicit written or finite proofs; the original symmetric refutation and recurrence have pinned Lean declarations.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/ad806b89c9a22e42c4a5438180489b2db4c3a250/D5/S0/Certificates/Games/BhagatKulkarniLarssonMuraliConjectureFourRefutation.lean"
+}

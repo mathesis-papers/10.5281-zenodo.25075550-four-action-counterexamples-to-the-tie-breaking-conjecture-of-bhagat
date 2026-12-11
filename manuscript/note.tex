@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{url}
+\hypersetup{pdftitle={Four-action counterexamples to the tie-breaking conjecture of Bhagat, Kulkarni, Larsson and Murali},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Cumulative subtraction games; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathrm{FvF}}
+\newcommand{\A}{\mathrm{AvA}}
+\newcommand{\FA}{\mathrm{FvA}}
+\newcommand{\AF}{\mathrm{AvF}}
+\title{Four-action counterexamples to the tie-breaking conjecture of Bhagat, Kulkarni, Larsson and Murali}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore, Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give four-action counterexamples to Conjecture~4 of Bhagat, Kulkarni,
+Larsson and Murali (arXiv:2510.24280v2, Section~2), complementing
+tatashbar's five-action counterexample (28 November 2026)~\cite{fiveaction},
+by exact backward induction for $S=\{4,22,35,38\}$.
+At heap $161$, friendly and antagonistic outcomes are $(84,77)$ and
+$(83,78)$; at heap $199$, they are $(115,84)$ and $(116,83)$.
+The full four-profile calculation also shows that each player can gain
+from antagonistic tie-breaking while the opponent's convention stays fixed. These same witnesses answer
+Section~6, Problem~6 negatively in both player directions.
+Dilation gives gains of $k$ for $kS$ at heaps $161k+r$ and $199k+r$,
+where $k\geq1$ and $0\leq r<k$.
+\end{abstract}
+
+\section{The conjecture and the four-action witnesses}
+Conjecture~4 of Bhagat, Kulkarni, Larsson and Murali predicts that changing
+both players' tie-breaking from friendly to antagonistic cannot increase
+either player's utility \cite[Section~2]{BKLM}. We give one four-action
+subtraction set for which the second player's utility increases at heap
+$161$ and the first player's utility increases at heap $199$.
+The same set permits either player to benefit by changing their own
+convention while the opponent keeps either convention.
+
+The two-action comparison is proved in \cite[Theorem~3]{BKLM}.
+The arbitrary-set assertion also has a public five-action counterexample
+of tatashbar, released on 28 November 2026: for $\{3,5,12,16,30\}$ at heap
+$83$, the friendly and antagonistic outcomes are $(48,35)$ and $(47,36)$
+\cite{fiveaction}. Synrize subsequently compressed that finite certificate
+\cite{compressed}. The four-action witnesses below give both directions
+of profitable deviation into the fully antagonistic convention, together
+with an exact dilation law.
+
+For a finite nonempty set $S$ of positive integers, two players alternately
+remove $s\in S$ from a heap, provided $s$ does not exceed its current size.
+Each player keeps the tokens they remove and maximizes their final total.
+Play ends when no legal move remains. A friendly player resolves
+indifference in their own final total by maximizing the opponent's total;
+an antagonistic player resolves it by minimizing that total.
+
+Write $o_{S,X}(h)=(o_{S,X}^1(h),o_{S,X}^2(h))$ for the outcome from a
+natural heap $h$, in starting-player/opponent order. The profile
+$X\in\{\F,\FA,\AF,\A\}$ lists the starting player's convention first:
+$\F$ is friendly/friendly, $\FA$ is friendly/antagonistic, $\AF$ is
+antagonistic/friendly and $\A$ is antagonistic/antagonistic.
+Conjecture~4 asserts that, for every $S$ and $h$,
+\begin{equation}\label{eq:claim}
+ o_{S,\A}^1(h)\leq o_{S,\F}^1(h)
+ \quad\hbox{and}\quad
+ o_{S,\A}^2(h)\leq o_{S,\F}^2(h).
+\end{equation}
+Its exact wording is: ``Consider any subtraction set $S$, and suppose
+both players act friendly in case of indifference. Then each player's
+PSPE utility is never worse than if both players have antagonistic
+tie-breaking rules.'' Here PSPE means pure subgame perfect equilibrium.
+
+\begin{theorem}\label{thm:witness}
+For $S_0=\{4,22,35,38\}$, the four outcomes are
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+Heap & $\F$ & $\FA$ & $\AF$ & $\A$\\
+\midrule
+$161$ & $(84,77)$ & $(83,78)$ & $(84,77)$ & $(83,78)$\\
+$199$ & $(115,84)$ & $(115,84)$ & $(116,83)$ & $(116,83)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the second inequality in \eqref{eq:claim} fails at $161$ and the
+first fails at $199$.
+\end{theorem}
+
+\section{Exact evaluation}
+Let $d(X)$ exchange the two conventions, so that $d(\FA)=\AF$,
+$d(\AF)=\FA$ and the symmetric profiles are fixed. The recurrence is
+Definition~2 of \cite{BKLM}. If no move is legal, set
+$o_{S,X}(h)=(0,0)$. Otherwise each legal $s$ gives the candidate
+\begin{equation}\label{eq:candidate}
+ c_{S,X}(h,s)=\bigl(s+o_{S,d(X)}^2(h-s),\ o_{S,d(X)}^1(h-s)\bigr).
+\end{equation}
+Choose a candidate with maximum first coordinate. Among these, choose
+the largest second coordinate when the current player is friendly
+($X=\F,\FA$), and the smallest when the current player is antagonistic
+($X=\AF,\A$). Candidates tying in both coordinates give the same outcome.
+The dual profile is essential: after a move, the opponent is the new mover.
+
+\begin{proof}[Proof of Theorem~\ref{thm:witness}]
+Evaluate all four profiles in increasing heap order from $0$ to $199$.
+Positive subtractions ensure that every continuation has smaller heap
+size. Simultaneous induction on $h$ therefore identifies the evaluation
+with the PSPE outcome: the continuation is the induction hypothesis,
+and the candidate selection applies exactly the mover's objective and
+tie-breaking rule. For $S_0$, heaps $0,1,2,3$ are terminal and have zero
+outcome. Appendix~\ref{app:certificate} gives every outcome used in this
+finite calculation.
+
+At heap $161$, the continuation heaps are $123,126,139,157$.
+Their outcomes under each profile are
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+Heap & $\F$ & $\FA$ & $\AF$ & $\A$\\
+\midrule
+$123$ & $(77,46)$ & $(77,46)$ & $(77,44)$ & $(77,44)$\\
+$126$ & $(80,46)$ & $(80,46)$ & $(80,46)$ & $(80,46)$\\
+$139$ & $(78,61)$ & $(78,61)$ & $(78,61)$ & $(78,61)$\\
+$157$ & $(80,77)$ & $(80,77)$ & $(80,77)$ & $(80,77)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently every candidate at $161$ is as follows:
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+Move & $\F$ & $\FA$ & $\AF$ & $\A$\\
+\midrule
+$4$ & $(81,80)$ & $(81,80)$ & $(81,80)$ & $(81,80)$\\
+$22$ & $(83,78)$ & $(83,78)$ & $(83,78)$ & $(83,78)$\\
+$35$ & $(81,80)$ & $(81,80)$ & $(81,80)$ & $(81,80)$\\
+$38$ & $(84,77)$ & $(82,77)$ & $(84,77)$ & $(82,77)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\F$ and $\AF$ select $38$, while $\FA$ and $\A$ select $22$.
+
+For heap $199$, the continuations at $164,177,195$ are $(84,80)$,
+$(99,78),(115,80)$ under every profile. The fourth continuation is heap
+$161$, already evaluated. Formula~\eqref{eq:candidate} gives
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+Move & $\F$ & $\FA$ & $\AF$ & $\A$\\
+\midrule
+$4$ & $(84,115)$ & $(84,115)$ & $(84,115)$ & $(84,115)$\\
+$22$ & $(100,99)$ & $(100,99)$ & $(100,99)$ & $(100,99)$\\
+$35$ & $(115,84)$ & $(115,84)$ & $(115,84)$ & $(115,84)$\\
+$38$ & $(115,84)$ & $(115,84)$ & $(116,83)$ & $(116,83)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moves $35$ and $38$ give the identical optimum under $\F$ and $\FA$;
+under $\AF$ and $\A$, move $38$ is strictly better. These are the stated
+outcomes. The strict inequalities $78>77$ and $116>115$ give the two
+failures of \eqref{eq:claim}.
+\end{proof}
+
+\section{Profitable deviations and dilation}
+In the paper's Section~6, Problem~5 asks which games and heaps have a
+positive discrepancy from $\F$ to $\AF$ or $\FA$. Profitable unilateral
+deviation itself already occurs in its Appendix, Table~3: for
+$S=\{4,5,9\}$ at heap $61$, $o_{S,\F}=(33,28)$ and
+$o_{S,\FA}=(32,29)$; at heap $70$, $o_{S,\AF}=(38,32)$ rather than
+$o_{S,\F}=(37,33)$. Our witnesses supply further instances.
+Problem~6 asks: ``Is it true that no player can have a positive discrepancy
+by going from AvF or FvA to AvA?'' The same four-action set answers this
+question negatively for each player.
+
+\begin{corollary}\label{cor:deviation}
+For $S_0$, the second player gains one from $\F$ to $\FA$ and from
+$\AF$ to $\A$ at heap $161$. The first player gains one from $\F$ to
+$\AF$ and from $\FA$ to $\A$ at heap $199$.
+\end{corollary}
+\begin{proof}
+At $161$, the second coordinate changes from $77$ to $78$ in both
+comparisons. At $199$, the first coordinate changes from $115$ to $116$
+in both comparisons, by Theorem~\ref{thm:witness}.
+\end{proof}
+
+The following identity explains how rescaling a subtraction game affects
+all its tie-breaking outcomes. Multiplication of an outcome pair is
+coordinatewise, and $kS=\{ks:s\in S\}$.
+\begin{proposition}\label{prop:dilation}
+For every finite nonempty positive subtraction set $S$, every profile
+$X$ and integers $k\geq1$, $h\geq0$,
+$0\leq r<k$,
+\begin{equation}\label{eq:dilation}
+ o_{kS,X}(kh+r)=k\,o_{S,X}(h).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $S,k,r$ and use strong induction on $h$, simultaneously for the four
+profiles. A move $ks\in kS$ is legal at $kh+r$ if and only if $s\leq h$:
+if $s\geq h+1$, then $ks\geq kh+k>kh+r$, and the converse is immediate.
+Thus terminal positions correspond, with zero outcome on both sides.
+For a legal $s>0$, the continuation heap is $k(h-s)+r$ and $h-s<h$.
+The induction hypothesis for the dual profile therefore turns its candidate
+into
+\[
+ \bigl(ks+k\,o_{S,d(X)}^2(h-s),\ k\,o_{S,d(X)}^1(h-s)\bigr)
+ =k\,c_{S,X}(h,s).
+\]
+Multiplication by positive $k$ preserves the order of first coordinates,
+equality between them, and both possible orders on second coordinates.
+Hence the maximizing and tie-breaking choices select exactly $k$ times
+the original outcome pair. This proves the induction step, including ties
+between identical pairs.
+\end{proof}
+
+\begin{corollary}\label{cor:family}
+For $S_k=\{4k,22k,35k,38k\}$, $k\geq1$ and $0\leq r<k$,
+\[
+\begin{aligned}
+ o_{S_k,\F}(161k+r)=o_{S_k,\AF}(161k+r)&=(84k,77k),\\
+ o_{S_k,\FA}(161k+r)=o_{S_k,\A}(161k+r)&=(83k,78k),\\
+ o_{S_k,\F}(199k+r)=o_{S_k,\FA}(199k+r)&=(115k,84k),\\
+ o_{S_k,\AF}(199k+r)=o_{S_k,\A}(199k+r)&=(116k,83k).
+\end{aligned}
+\]
+All four gains of Corollary~\ref{cor:deviation} equal $k$ at these heaps.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:dilation} to each equality in
+Theorem~\ref{thm:witness}.
+\end{proof}
+
+For Section~6, Problem~1, this supplies discrepancies of either sign and
+magnitude $M/38$ along maximum subtractions $M=38k$. The gains are
+unbounded as the subtraction set varies. Conjecture~17 asks for a bound
+for each fixed set, and is not decided by dilation. Nor do the witnesses
+decide the eventual-periodicity and preperiod questions in Problems~2--3,
+the zero-discrepancy classification in Problem~4, or the two- and
+three-action Conjectures~11--16.
+
+\section{Formal scope and finite calculation}
+The direct Lean source \cite{certificate} contains
+\href{https://github.com/the-omega-institute/trureturing/blob/ad806b89c9a22e42c4a5438180489b2db4c3a250/D5/S0/Certificates/Games/BhagatKulkarniLarssonMuraliConjectureFourRefutation.lean}{\texttt{result}},
+which negates the universal coordinatewise comparison
+\eqref{eq:claim} and establishes the symmetric heap-$161$ values inside
+its proof. The direct source \cite{recurrence} contains
+\href{https://github.com/the-omega-institute/trureturing/blob/ad806b89c9a22e42c4a5438180489b2db4c3a250/D5/S0/Certificates/SelfInterestConventionDeviationGain.lean}{\texttt{outcome\_recurrence}},
+which gives terminal zero, the legal candidate formula, role reversal,
+and the optimizing tie-break specification. The latter source also
+answers Problem~6 with the different set $\{7,12,13,38,50\}$, at heaps
+$122$ and $172$, through \texttt{both\_deviations\_profitable}.
+Theorem~\ref{thm:witness} supplies both directions with the single
+four-action set $S_0$.
+
+The asymmetric values at $161$ and all four values at $199$ are finite
+backward-induction calculations. The accompanying
+\texttt{check\_counterexample.rs} computes all four profiles at heaps
+$0$ through $199$ and compares a mover-relative tabulation with a
+recursion keeping player identities fixed. The general dilation identity
+and its corollaries have the written proofs above. These scopes distinguish
+the numerical certificate, the formal declarations and the all-parameter
+argument.
+
+{\raggedright
+\begin{thebibliography}{9}
+\bibitem{BKLM}
+A. Bhagat, T. Kulkarni, U. Larsson and D. Murali,
+\emph{Tie-breaking in self interest cumulative subtraction games},
+arXiv:2510.24280v2 (20 January 2026), Definition~2, Theorem~3,
+Conjecture~4, Section~6, and Appendix, Table~3.
+\url{https://arxiv.org/abs/2510.24280v2}.
+\bibitem{fiveaction}
+\texttt{tatashbar}, \emph{A five-action counterexample to Conjecture~4},
+Left to Solve (28 November 2026), definitions \texttt{S5}, \texttt{tabF},
+\texttt{tabA} and theorem \texttt{OMA.disproof}.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/b50a2773d8c89e2e96e6f7c9f5463a60dcbca78a/proofs/arxiv-2510.24280.lean}{Commit-pinned .lean source}.
+\bibitem{compressed}
+\texttt{synrize}, \emph{Compressed antagonistic table for the five-action
+counterexample}, Left to Solve (1 December 2026), definition \texttt{tabA}.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/ba2115c45c62efb27446342ff8a3cb731df7bb8c/proofs/arxiv-2510.24280.lean}{Commit-pinned .lean source}.
+\bibitem{certificate}
+\emph{Lean source for the four-action refutation}, declaration
+\texttt{result}, in namespace
+\texttt{D5.S0.Certificates.Games.}\\
+\texttt{BhagatKulkarniLarssonMuraliConjectureFourRefutation}.
+\href{https://github.com/the-omega-institute/trureturing/blob/ad806b89c9a22e42c4a5438180489b2db4c3a250/D5/S0/Certificates/Games/BhagatKulkarniLarssonMuraliConjectureFourRefutation.lean}{Commit-pinned .lean source}.
+\bibitem{recurrence}
+\emph{Lean source for cumulative-game outcomes}, declarations
+\texttt{outcome\_recurrence} and \texttt{both\_deviations\_profitable}, in
+namespace \texttt{D5.S0.Certificates.SelfInterestConventionDeviationGain}.
+\href{https://github.com/the-omega-institute/trureturing/blob/ad806b89c9a22e42c4a5438180489b2db4c3a250/D5/S0/Certificates/SelfInterestConventionDeviationGain.lean}{Commit-pinned .lean source}.
+\end{thebibliography}
+}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\normalsize
+
+\appendix
+\clearpage
+\section{Finite certificate}\label{app:certificate}
+For $S_0=\{4,22,35,38\}$, the following tables give every outcome pair
+from heap $0$ to heap $199$, with the current starting player's total first.
+Their terminal entries and recurrence~\eqref{eq:candidate} determine
+each subsequent row. Four blocks on each page continue the same list of heap sizes.
+The first table gives the symmetric profiles; the second gives the
+asymmetric profiles, using the dual profile at every move.
+\subsection*{Symmetric profiles, heaps 0--199}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{rcc@{\qquad}rcc@{\qquad}rcc@{\qquad}rcc}
+\toprule
+$h$ & $\mathrm{FvF}$ & $\mathrm{AvA}$ & $h$ & $\mathrm{FvF}$ & $\mathrm{AvA}$ & $h$ & $\mathrm{FvF}$ & $\mathrm{AvA}$ & $h$ & $\mathrm{FvF}$ & $\mathrm{AvA}$\\
+\midrule
+0 & $(0,0)$ & $(0,0)$ & 50 & $(42,8)$ & $(42,8)$ & 100 & $(61,39)$ & $(60,39)$ & 150 & $(77,73)$ & $(76,73)$\\
+1 & $(0,0)$ & $(0,0)$ & 51 & $(43,8)$ & $(43,8)$ & 101 & $(61,39)$ & $(60,39)$ & 151 & $(77,74)$ & $(76,73)$\\
+2 & $(0,0)$ & $(0,0)$ & 52 & $(43,8)$ & $(43,8)$ & 102 & $(60,42)$ & $(60,42)$ & 152 & $(76,76)$ & $(76,76)$\\
+3 & $(0,0)$ & $(0,0)$ & 53 & $(43,8)$ & $(43,8)$ & 103 & $(61,42)$ & $(61,42)$ & 153 & $(77,76)$ & $(77,76)$\\
+4 & $(4,0)$ & $(4,0)$ & 54 & $(46,8)$ & $(46,8)$ & 104 & $(61,43)$ & $(61,43)$ & 154 & $(77,77)$ & $(77,76)$\\
+5 & $(4,0)$ & $(4,0)$ & 55 & $(46,8)$ & $(46,8)$ & 105 & $(61,44)$ & $(61,42)$ & 155 & $(79,76)$ & $(79,76)$\\
+6 & $(4,0)$ & $(4,0)$ & 56 & $(46,8)$ & $(46,8)$ & 106 & $(64,42)$ & $(64,42)$ & 156 & $(80,76)$ & $(80,76)$\\
+7 & $(4,0)$ & $(4,0)$ & 57 & $(46,8)$ & $(46,8)$ & 107 & $(64,43)$ & $(64,43)$ & 157 & $(80,77)$ & $(80,77)$\\
+8 & $(4,4)$ & $(4,4)$ & 58 & $(46,12)$ & $(46,12)$ & 108 & $(70,38)$ & $(70,38)$ & 158 & $(82,76)$ & $(82,76)$\\
+9 & $(4,4)$ & $(4,4)$ & 59 & $(46,12)$ & $(46,12)$ & 109 & $(70,38)$ & $(70,38)$ & 159 & $(82,77)$ & $(82,77)$\\
+10 & $(4,4)$ & $(4,4)$ & 60 & $(38,22)$ & $(38,22)$ & 110 & $(70,38)$ & $(70,38)$ & 160 & $(83,77)$ & $(82,77)$\\
+11 & $(4,4)$ & $(4,4)$ & 61 & $(39,22)$ & $(39,22)$ & 111 & $(73,38)$ & $(73,38)$ & 161 & $(84,77)$ & $(83,78)$\\
+12 & $(8,4)$ & $(8,4)$ & 62 & $(39,22)$ & $(39,22)$ & 112 & $(73,39)$ & $(73,38)$ & 162 & $(82,80)$ & $(82,80)$\\
+13 & $(8,4)$ & $(8,4)$ & 63 & $(39,22)$ & $(39,22)$ & 113 & $(74,39)$ & $(73,38)$ & 163 & $(83,80)$ & $(83,80)$\\
+14 & $(8,4)$ & $(8,4)$ & 64 & $(42,22)$ & $(42,22)$ & 114 & $(76,38)$ & $(76,38)$ & 164 & $(84,80)$ & $(84,80)$\\
+15 & $(8,4)$ & $(8,4)$ & 65 & $(42,22)$ & $(42,22)$ & 115 & $(76,39)$ & $(76,39)$ & 165 & $(84,81)$ & $(84,81)$\\
+16 & $(8,8)$ & $(8,8)$ & 66 & $(42,22)$ & $(42,22)$ & 116 & $(77,39)$ & $(76,39)$ & 166 & $(86,80)$ & $(86,80)$\\
+17 & $(8,8)$ & $(8,8)$ & 67 & $(42,22)$ & $(42,22)$ & 117 & $(77,39)$ & $(76,39)$ & 167 & $(86,81)$ & $(86,81)$\\
+18 & $(8,8)$ & $(8,8)$ & 68 & $(42,26)$ & $(42,26)$ & 118 & $(76,42)$ & $(76,42)$ & 168 & $(92,76)$ & $(92,76)$\\
+19 & $(8,8)$ & $(8,8)$ & 69 & $(43,26)$ & $(43,26)$ & 119 & $(77,42)$ & $(77,42)$ & 169 & $(92,77)$ & $(92,76)$\\
+20 & $(12,8)$ & $(12,8)$ & 70 & $(42,26)$ & $(42,26)$ & 120 & $(76,44)$ & $(76,44)$ & 170 & $(92,77)$ & $(92,76)$\\
+21 & $(12,8)$ & $(12,8)$ & 71 & $(42,26)$ & $(42,26)$ & 121 & $(77,44)$ & $(77,44)$ & 171 & $(95,76)$ & $(95,76)$\\
+22 & $(22,0)$ & $(22,0)$ & 72 & $(46,26)$ & $(46,26)$ & 122 & $(77,44)$ & $(77,44)$ & 172 & $(95,77)$ & $(95,76)$\\
+23 & $(22,0)$ & $(22,0)$ & 73 & $(38,35)$ & $(38,35)$ & 123 & $(77,46)$ & $(77,44)$ & 173 & $(96,77)$ & $(95,76)$\\
+24 & $(22,0)$ & $(22,0)$ & 74 & $(38,35)$ & $(38,35)$ & 124 & $(80,44)$ & $(80,44)$ & 174 & $(98,76)$ & $(98,76)$\\
+25 & $(22,0)$ & $(22,0)$ & 75 & $(38,35)$ & $(38,35)$ & 125 & $(80,44)$ & $(80,44)$ & 175 & $(98,77)$ & $(98,77)$\\
+26 & $(22,4)$ & $(22,4)$ & 76 & $(38,38)$ & $(38,38)$ & 126 & $(80,46)$ & $(80,46)$ & 176 & $(99,77)$ & $(98,77)$\\
+27 & $(22,4)$ & $(22,4)$ & 77 & $(39,38)$ & $(39,38)$ & 127 & $(81,46)$ & $(81,46)$ & 177 & $(99,78)$ & $(99,78)$\\
+28 & $(22,4)$ & $(22,4)$ & 78 & $(39,39)$ & $(39,38)$ & 128 & $(80,48)$ & $(80,48)$ & 178 & $(98,80)$ & $(98,80)$\\
+29 & $(22,4)$ & $(22,4)$ & 79 & $(39,39)$ & $(39,38)$ & 129 & $(81,48)$ & $(81,48)$ & 179 & $(99,80)$ & $(99,80)$\\
+30 & $(26,4)$ & $(26,4)$ & 80 & $(42,38)$ & $(42,38)$ & 130 & $(80,48)$ & $(80,48)$ & 180 & $(99,81)$ & $(99,81)$\\
+31 & $(26,4)$ & $(26,4)$ & 81 & $(42,39)$ & $(42,39)$ & 131 & $(80,48)$ & $(80,48)$ & 181 & $(105,76)$ & $(105,76)$\\
+32 & $(26,4)$ & $(26,4)$ & 82 & $(44,38)$ & $(44,38)$ & 132 & $(84,48)$ & $(84,48)$ & 182 & $(105,76)$ & $(105,76)$\\
+33 & $(26,4)$ & $(26,4)$ & 83 & $(44,39)$ & $(44,39)$ & 133 & $(76,57)$ & $(76,57)$ & 183 & $(105,76)$ & $(105,76)$\\
+34 & $(26,8)$ & $(26,8)$ & 84 & $(44,39)$ & $(44,39)$ & 134 & $(77,57)$ & $(76,57)$ & 184 & $(108,76)$ & $(108,76)$\\
+35 & $(35,0)$ & $(35,0)$ & 85 & $(44,39)$ & $(44,39)$ & 135 & $(77,57)$ & $(76,57)$ & 185 & $(108,77)$ & $(108,76)$\\
+36 & $(35,0)$ & $(35,0)$ & 86 & $(44,42)$ & $(44,42)$ & 136 & $(76,60)$ & $(76,60)$ & 186 & $(109,77)$ & $(108,76)$\\
+37 & $(35,0)$ & $(35,0)$ & 87 & $(44,42)$ & $(44,42)$ & 137 & $(77,60)$ & $(77,60)$ & 187 & $(111,76)$ & $(111,76)$\\
+38 & $(38,0)$ & $(38,0)$ & 88 & $(46,42)$ & $(46,42)$ & 138 & $(77,61)$ & $(77,60)$ & 188 & $(111,77)$ & $(111,76)$\\
+39 & $(38,0)$ & $(38,0)$ & 89 & $(46,43)$ & $(46,43)$ & 139 & $(78,61)$ & $(78,61)$ & 189 & $(112,77)$ & $(111,76)$\\
+40 & $(38,0)$ & $(38,0)$ & 90 & $(48,42)$ & $(48,42)$ & 140 & $(80,60)$ & $(80,60)$ & 190 & $(114,76)$ & $(114,76)$\\
+41 & $(38,0)$ & $(38,0)$ & 91 & $(48,43)$ & $(48,43)$ & 141 & $(80,61)$ & $(80,61)$ & 191 & $(114,77)$ & $(114,77)$\\
+42 & $(38,4)$ & $(38,4)$ & 92 & $(48,42)$ & $(48,42)$ & 142 & $(81,61)$ & $(81,61)$ & 192 & $(115,77)$ & $(114,77)$\\
+43 & $(39,4)$ & $(39,4)$ & 93 & $(48,42)$ & $(48,42)$ & 143 & $(82,61)$ & $(80,61)$ & 193 & $(114,79)$ & $(114,79)$\\
+44 & $(39,4)$ & $(39,4)$ & 94 & $(48,46)$ & $(48,46)$ & 144 & $(80,64)$ & $(80,64)$ & 194 & $(114,80)$ & $(114,80)$\\
+45 & $(39,4)$ & $(39,4)$ & 95 & $(57,38)$ & $(57,38)$ & 145 & $(81,64)$ & $(81,64)$ & 195 & $(115,80)$ & $(115,80)$\\
+46 & $(42,4)$ & $(42,4)$ & 96 & $(57,39)$ & $(57,38)$ & 146 & $(76,70)$ & $(76,70)$ & 196 & $(114,82)$ & $(114,82)$\\
+47 & $(42,4)$ & $(42,4)$ & 97 & $(57,39)$ & $(57,38)$ & 147 & $(76,70)$ & $(76,70)$ & 197 & $(115,82)$ & $(115,82)$\\
+48 & $(42,4)$ & $(42,4)$ & 98 & $(60,38)$ & $(60,38)$ & 148 & $(76,70)$ & $(76,70)$ & 198 & $(115,83)$ & $(115,82)$\\
+49 & $(42,4)$ & $(42,4)$ & 99 & $(60,39)$ & $(60,39)$ & 149 & $(76,73)$ & $(76,73)$ & 199 & $(115,84)$ & $(116,83)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\subsection*{Asymmetric profiles, heaps 0--199}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{rcc@{\qquad}rcc@{\qquad}rcc@{\qquad}rcc}
+\toprule
+$h$ & $\mathrm{FvA}$ & $\mathrm{AvF}$ & $h$ & $\mathrm{FvA}$ & $\mathrm{AvF}$ & $h$ & $\mathrm{FvA}$ & $\mathrm{AvF}$ & $h$ & $\mathrm{FvA}$ & $\mathrm{AvF}$\\
+\midrule
+0 & $(0,0)$ & $(0,0)$ & 50 & $(42,8)$ & $(42,8)$ & 100 & $(60,39)$ & $(61,39)$ & 150 & $(76,73)$ & $(77,73)$\\
+1 & $(0,0)$ & $(0,0)$ & 51 & $(43,8)$ & $(43,8)$ & 101 & $(60,39)$ & $(61,39)$ & 151 & $(77,74)$ & $(77,73)$\\
+2 & $(0,0)$ & $(0,0)$ & 52 & $(43,8)$ & $(43,8)$ & 102 & $(60,42)$ & $(60,42)$ & 152 & $(76,76)$ & $(76,76)$\\
+3 & $(0,0)$ & $(0,0)$ & 53 & $(43,8)$ & $(43,8)$ & 103 & $(61,42)$ & $(61,42)$ & 153 & $(77,76)$ & $(77,76)$\\
+4 & $(4,0)$ & $(4,0)$ & 54 & $(46,8)$ & $(46,8)$ & 104 & $(61,43)$ & $(61,43)$ & 154 & $(77,77)$ & $(77,76)$\\
+5 & $(4,0)$ & $(4,0)$ & 55 & $(46,8)$ & $(46,8)$ & 105 & $(61,44)$ & $(61,42)$ & 155 & $(79,76)$ & $(79,76)$\\
+6 & $(4,0)$ & $(4,0)$ & 56 & $(46,8)$ & $(46,8)$ & 106 & $(64,42)$ & $(64,42)$ & 156 & $(80,76)$ & $(80,76)$\\
+7 & $(4,0)$ & $(4,0)$ & 57 & $(46,8)$ & $(46,8)$ & 107 & $(64,43)$ & $(64,43)$ & 157 & $(80,77)$ & $(80,77)$\\
+8 & $(4,4)$ & $(4,4)$ & 58 & $(46,12)$ & $(46,12)$ & 108 & $(70,38)$ & $(70,38)$ & 158 & $(82,76)$ & $(82,76)$\\
+9 & $(4,4)$ & $(4,4)$ & 59 & $(46,12)$ & $(46,12)$ & 109 & $(70,38)$ & $(70,38)$ & 159 & $(82,77)$ & $(82,77)$\\
+10 & $(4,4)$ & $(4,4)$ & 60 & $(38,22)$ & $(38,22)$ & 110 & $(70,38)$ & $(70,38)$ & 160 & $(82,77)$ & $(83,77)$\\
+11 & $(4,4)$ & $(4,4)$ & 61 & $(39,22)$ & $(39,22)$ & 111 & $(73,38)$ & $(73,38)$ & 161 & $(83,78)$ & $(84,77)$\\
+12 & $(8,4)$ & $(8,4)$ & 62 & $(39,22)$ & $(39,22)$ & 112 & $(73,39)$ & $(73,38)$ & 162 & $(82,80)$ & $(82,80)$\\
+13 & $(8,4)$ & $(8,4)$ & 63 & $(39,22)$ & $(39,22)$ & 113 & $(73,39)$ & $(74,39)$ & 163 & $(83,80)$ & $(83,80)$\\
+14 & $(8,4)$ & $(8,4)$ & 64 & $(42,22)$ & $(42,22)$ & 114 & $(76,38)$ & $(76,38)$ & 164 & $(84,80)$ & $(84,80)$\\
+15 & $(8,4)$ & $(8,4)$ & 65 & $(42,22)$ & $(42,22)$ & 115 & $(76,39)$ & $(76,39)$ & 165 & $(84,81)$ & $(84,81)$\\
+16 & $(8,8)$ & $(8,8)$ & 66 & $(42,22)$ & $(42,22)$ & 116 & $(76,39)$ & $(77,39)$ & 166 & $(86,80)$ & $(86,80)$\\
+17 & $(8,8)$ & $(8,8)$ & 67 & $(42,22)$ & $(42,22)$ & 117 & $(76,39)$ & $(77,39)$ & 167 & $(86,81)$ & $(86,81)$\\
+18 & $(8,8)$ & $(8,8)$ & 68 & $(42,26)$ & $(42,26)$ & 118 & $(76,42)$ & $(76,42)$ & 168 & $(92,76)$ & $(92,76)$\\
+19 & $(8,8)$ & $(8,8)$ & 69 & $(43,26)$ & $(43,26)$ & 119 & $(77,42)$ & $(77,42)$ & 169 & $(92,77)$ & $(92,76)$\\
+20 & $(12,8)$ & $(12,8)$ & 70 & $(42,26)$ & $(42,26)$ & 120 & $(76,44)$ & $(76,44)$ & 170 & $(92,77)$ & $(92,76)$\\
+21 & $(12,8)$ & $(12,8)$ & 71 & $(42,26)$ & $(42,26)$ & 121 & $(77,44)$ & $(77,44)$ & 171 & $(95,76)$ & $(95,76)$\\
+22 & $(22,0)$ & $(22,0)$ & 72 & $(46,26)$ & $(46,26)$ & 122 & $(77,44)$ & $(77,44)$ & 172 & $(95,77)$ & $(95,76)$\\
+23 & $(22,0)$ & $(22,0)$ & 73 & $(38,35)$ & $(38,35)$ & 123 & $(77,46)$ & $(77,44)$ & 173 & $(95,77)$ & $(96,77)$\\
+24 & $(22,0)$ & $(22,0)$ & 74 & $(38,35)$ & $(38,35)$ & 124 & $(80,44)$ & $(80,44)$ & 174 & $(98,76)$ & $(98,76)$\\
+25 & $(22,0)$ & $(22,0)$ & 75 & $(38,35)$ & $(38,35)$ & 125 & $(80,44)$ & $(80,44)$ & 175 & $(98,77)$ & $(98,77)$\\
+26 & $(22,4)$ & $(22,4)$ & 76 & $(38,38)$ & $(38,38)$ & 126 & $(80,46)$ & $(80,46)$ & 176 & $(98,77)$ & $(99,77)$\\
+27 & $(22,4)$ & $(22,4)$ & 77 & $(39,38)$ & $(39,38)$ & 127 & $(81,46)$ & $(81,46)$ & 177 & $(99,78)$ & $(99,78)$\\
+28 & $(22,4)$ & $(22,4)$ & 78 & $(39,39)$ & $(39,38)$ & 128 & $(80,48)$ & $(80,48)$ & 178 & $(98,80)$ & $(98,80)$\\
+29 & $(22,4)$ & $(22,4)$ & 79 & $(39,39)$ & $(39,38)$ & 129 & $(81,48)$ & $(81,48)$ & 179 & $(99,80)$ & $(99,80)$\\
+30 & $(26,4)$ & $(26,4)$ & 80 & $(42,38)$ & $(42,38)$ & 130 & $(80,48)$ & $(80,48)$ & 180 & $(99,81)$ & $(99,81)$\\
+31 & $(26,4)$ & $(26,4)$ & 81 & $(42,39)$ & $(42,39)$ & 131 & $(80,48)$ & $(80,48)$ & 181 & $(105,76)$ & $(105,76)$\\
+32 & $(26,4)$ & $(26,4)$ & 82 & $(44,38)$ & $(44,38)$ & 132 & $(84,48)$ & $(84,48)$ & 182 & $(105,76)$ & $(105,76)$\\
+33 & $(26,4)$ & $(26,4)$ & 83 & $(44,39)$ & $(44,39)$ & 133 & $(76,57)$ & $(76,57)$ & 183 & $(105,76)$ & $(105,76)$\\
+34 & $(26,8)$ & $(26,8)$ & 84 & $(44,39)$ & $(44,39)$ & 134 & $(76,57)$ & $(77,57)$ & 184 & $(108,76)$ & $(108,76)$\\
+35 & $(35,0)$ & $(35,0)$ & 85 & $(44,39)$ & $(44,39)$ & 135 & $(76,57)$ & $(77,57)$ & 185 & $(108,77)$ & $(108,76)$\\
+36 & $(35,0)$ & $(35,0)$ & 86 & $(44,42)$ & $(44,42)$ & 136 & $(76,60)$ & $(76,60)$ & 186 & $(108,77)$ & $(109,77)$\\
+37 & $(35,0)$ & $(35,0)$ & 87 & $(44,42)$ & $(44,42)$ & 137 & $(77,60)$ & $(77,60)$ & 187 & $(111,76)$ & $(111,76)$\\
+38 & $(38,0)$ & $(38,0)$ & 88 & $(46,42)$ & $(46,42)$ & 138 & $(77,61)$ & $(77,60)$ & 188 & $(111,77)$ & $(111,76)$\\
+39 & $(38,0)$ & $(38,0)$ & 89 & $(46,43)$ & $(46,43)$ & 139 & $(78,61)$ & $(78,61)$ & 189 & $(111,77)$ & $(112,77)$\\
+40 & $(38,0)$ & $(38,0)$ & 90 & $(48,42)$ & $(48,42)$ & 140 & $(80,60)$ & $(80,60)$ & 190 & $(114,76)$ & $(114,76)$\\
+41 & $(38,0)$ & $(38,0)$ & 91 & $(48,43)$ & $(48,43)$ & 141 & $(80,61)$ & $(80,61)$ & 191 & $(114,77)$ & $(114,77)$\\
+42 & $(38,4)$ & $(38,4)$ & 92 & $(48,42)$ & $(48,42)$ & 142 & $(81,61)$ & $(81,61)$ & 192 & $(114,77)$ & $(115,77)$\\
+43 & $(39,4)$ & $(39,4)$ & 93 & $(48,42)$ & $(48,42)$ & 143 & $(80,61)$ & $(82,61)$ & 193 & $(114,79)$ & $(114,79)$\\
+44 & $(39,4)$ & $(39,4)$ & 94 & $(48,46)$ & $(48,46)$ & 144 & $(80,64)$ & $(80,64)$ & 194 & $(114,80)$ & $(114,80)$\\
+45 & $(39,4)$ & $(39,4)$ & 95 & $(57,38)$ & $(57,38)$ & 145 & $(81,64)$ & $(81,64)$ & 195 & $(115,80)$ & $(115,80)$\\
+46 & $(42,4)$ & $(42,4)$ & 96 & $(57,39)$ & $(57,38)$ & 146 & $(76,70)$ & $(76,70)$ & 196 & $(114,82)$ & $(114,82)$\\
+47 & $(42,4)$ & $(42,4)$ & 97 & $(57,39)$ & $(57,38)$ & 147 & $(76,70)$ & $(76,70)$ & 197 & $(115,82)$ & $(115,82)$\\
+48 & $(42,4)$ & $(42,4)$ & 98 & $(60,38)$ & $(60,38)$ & 148 & $(76,70)$ & $(76,70)$ & 198 & $(115,83)$ & $(115,82)$\\
+49 & $(42,4)$ & $(42,4)$ & 99 & $(60,39)$ & $(60,39)$ & 149 & $(76,73)$ & $(76,73)$ & 199 & $(115,84)$ & $(116,83)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
