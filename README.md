@@ -5,13 +5,15 @@
 We give four-action counterexamples to Conjecture 4 of Bhagat, Kulkarni, Larsson and Murali (arXiv:2510.24280v2, Section 2), complementing tatashbar’s five-action counterexample (28 November 2026), by exact backward induction for S={4,22,35,38}. At heap 161, friendly and antagonistic outcomes are (84,77) and (83,78); at heap 199, they are (115,84) and (116,83). The full four-profile calculation also shows that each player can gain from antagonistic tie-breaking while the opponent’s convention stays fixed. These witnesses answer Section 6, Problem 6 negatively in both player directions. Dilation gives gains of k for kS at heaps 161k+r and 199k+r, where k>=1 and 0<=r<k.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25075551](https://doi.org/10.5281/zenodo.25075551)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25075550](https://doi.org/10.5281/zenodo.25075550)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [bhagat-kulkarni-larsson-murali-conjecture-4-refutation](https://mathesis-omega-research.apps.chrono-ai.fun/papers/bhagat-kulkarni-larsson-murali-conjecture-4-refutation?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Four-action counterexamples to the tie-breaking conjecture of Bhagat, Kulkarni, Larsson and Murali. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/bhagat-kulkarni-larsson-murali-conjecture-4-refutation?version=2
+Haobo Ma, Wenlin Zhang (2026). Four-action counterexamples to the tie-breaking conjecture of Bhagat, Kulkarni, Larsson and Murali. Mathesis, version 2. https://doi.org/10.5281/zenodo.25075551
 
 ## Statement progress
 
